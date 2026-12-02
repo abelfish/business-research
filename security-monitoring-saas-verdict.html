@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Monitoring SaaS Verdict</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --ink: #1c1d1f;
+    --muted: #5d6066;
+    --line: #dedcd4;
+    --accent: #1f5f4a;
+    --accent-soft: #e4efe9;
+    --bad: #a23b2c;
+    --bad-soft: #f7e6e2;
+    --warn: #8a5a00;
+    --warn-soft: #f8edd2;
+    --good: #1f5f4a;
+    --good-soft: #e4efe9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141516;
+      --surface: #1d1f21;
+      --ink: #ecebe6;
+      --muted: #a3a6ab;
+      --line: #33363a;
+      --accent: #7fcbad;
+      --accent-soft: #1d332b;
+      --bad: #f0958a;
+      --bad-soft: #3a211e;
+      --warn: #e6bd6a;
+      --warn-soft: #372c14;
+      --good: #7fcbad;
+      --good-soft: #1d332b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141516;
+    --surface: #1d1f21;
+    --ink: #ecebe6;
+    --muted: #a3a6ab;
+    --line: #33363a;
+    --accent: #7fcbad;
+    --accent-soft: #1d332b;
+    --bad: #f0958a;
+    --bad-soft: #3a211e;
+    --warn: #e6bd6a;
+    --warn-soft: #372c14;
+    --good: #7fcbad;
+    --good-soft: #1d332b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 16px 72px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.25rem; margin: 44px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1rem; margin: 24px 0 8px; }
+  p { margin: 0 0 14px; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+  a { color: var(--accent); }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .verdict {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--bad);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin: 20px 0 8px;
+  }
+  .verdict .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+  .verdict .call { font-size: 1.3rem; font-weight: 650; line-height: 1.3; margin-bottom: 10px; }
+  .verdict p:last-child { margin-bottom: 0; }
+  .table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.94rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.good { background: var(--good-soft); color: var(--good); }
+  .wedges { display: grid; gap: 12px; margin: 0 0 16px; }
+  .wedge { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .wedge.pick { border-color: var(--accent); background: var(--accent-soft); }
+  .wedge h3 { margin: 0 0 6px; }
+  .wedge p { margin: 0; }
+  .tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); font-weight: 700; margin-left: 6px; }
+  .math { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 16px; }
+  .math div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .math .n { font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+  .math .d { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .sources { font-size: 0.88rem; color: var(--muted); }
+  .sources a { word-break: break-word; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Security and incident monitoring SaaS for websites</h1>
+<div class="meta">Idea assessment, researched 2 December 2026. Prices are list prices from vendor pages or recent third-party roundups; check the vendor page before relying on any single figure.</div>
+
+<p><strong>The idea:</strong> connect to a customer's site (URL, repo or hosting account), then tell them which recent vulnerabilities and incidents affect them and which patches to apply.</p>
+
+<div class="verdict">
+  <div class="label">Verdict</div>
+  <div class="call">No-go as a general product. Conditional go as a narrow wedge sold through a channel.</div>
+  <p>"Scan my site and list my vulnerabilities" is now a feature, not a product. The data is free, the incumbents give the basic version away, and the low end is flooded with near-identical launches earning almost nothing. The demand is real, but it is being captured by funded platforms above and absorbed by free tiers below.</p>
+</div>
+
+<h2>Scorecard</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Dimension</th><th>Rating</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Demand</td><td><span class="pill good">Strong</span></td><td>Supply chain attacks roughly doubled in 2026; exploitation follows disclosure in about 3 days</td></tr>
+    <tr><td>Competition</td><td><span class="pill bad">Severe</span></td><td>Funded platforms above, free tiers in the middle, a swarm of indie scanners below</td></tr>
+    <tr><td>Build difficulty</td><td><span class="pill good">Low to moderate</span></td><td>Free vulnerability feeds and open-source scanners do most of the work</td></tr>
+    <tr><td>Distribution difficulty</td><td><span class="pill bad">High</span></td><td>Trust-based purchase, new accounts are invisible, buyers do not search until after an incident</td></tr>
+    <tr><td>Pricing power</td><td><span class="pill warn">Split</span></td><td>Weak below $50/month, real above $200/month; the gap between the two is the opening</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Why the timing looks good</h2>
+<ul>
+  <li>Verizon's 2026 DBIR puts third-party involvement at 48% of breaches, up from 30% (part of that is a wider definition).</li>
+  <li>Rapid7's Q3 2026 update: average 3 days from disclosure to exploitation, 71% within 7 days.</li>
+  <li>2026 incidents that hit ordinary web stacks: the axios maintainer takeover (March), the Shai-Hulud and Miasma npm/PyPI worms, React2Shell (CVE-2025-55182) still rising in detections, PHP2Shell and "Black October".</li>
+  <li>NVD published 58,583 CVEs between April and September 2026, so the buyer's real problem is filtering, not finding.</li>
+</ul>
+
+<h2>Competition</h2>
+
+<h3>Funded platforms (own the mid-market and up)</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Vendor</th><th>Entry price</th><th>Free tier</th></tr></thead>
+  <tbody>
+    <tr><td>Aikido</td><td>$350/month flat, 10 users, all scanners</td><td>2 users, 10 repos</td></tr>
+    <tr><td>Snyk</td><td>$25/developer/month per product, capped at 10 developers</td><td>5 projects</td></tr>
+    <tr><td>Intruder</td><td>$239/month for 5 targets</td><td>5 targets, weekly scans</td></tr>
+    <tr><td>Detectify</td><td>€2,500/year plus per-asset fees</td><td>Starter at €0</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Above them, autonomous pentesting is where the venture money went in 2026: XBOW ($250M raised), Horizon3.ai ($428M+), Armadin ($445M). Do not compete here.</p>
+
+<h3>WordPress (a closed market)</h3>
+<p>Patchstack gives vulnerability alerts free for up to 10 sites and charges $5/site/month for virtual patching; its agency plan is $69/month. Wordfence is about $149/year, Sucuri $229/year. This is exactly the "alerts on patches for your site" product, at a price a newcomer cannot undercut.</p>
+
+<h3>Indie scanners for AI-built apps (the crowded floor)</h3>
+<p>VibeEval ($25 to $49/month), Vibe App Scanner ($5 to $49), VibeSafe, CheckVibe, ScanMySaaS, SecureVibing and more. One roundup counted eight in early 2026 and twelve by November. A founder who launched one in October 2026 reported $0 revenue after 19 days and counted five similar launches on X in 48 hours.</p>
+
+<div class="math">
+  <div><div class="n">33 of 81</div><div class="d">security startups on TrustMRR reporting any revenue</div></div>
+  <div><div class="n">$783</div><div class="d">median monthly revenue of those that are paid</div></div>
+  <div><div class="n">1 of 81</div><div class="d">reaching $5,000/month</div></div>
+</div>
+<p class="note">TrustMRR figures as summarised by BigIdeasDB: self-reported and second-hand.</p>
+
+<h3>Free and bundled</h3>
+<ul>
+  <li>Data: OSV, NVD, CISA KEV and the GitHub Advisory Database are all free.</li>
+  <li>Dependabot is free on GitHub.</li>
+  <li>Supabase ships a Security Advisor; Lovable runs four scanners before every publish.</li>
+</ul>
+<p>Platforms are absorbing the basic check, which removes the reason to pay a third party for it.</p>
+
+<h2>Difficulty</h2>
+<p>The scanner is the easy part. The hard parts are:</p>
+<ol>
+  <li><strong>Distribution.</strong> Security is bought on trust and a new brand has none. The buyer who needs you most does not know it until they are breached.</li>
+  <li><strong>Signal quality.</strong> Raw CVE matching produces noise. Aikido's whole pitch is cutting alerts by filtering to what is reachable; matching that takes real engineering.</li>
+  <li><strong>Speed expectations.</strong> With a 3-day exploitation window, an alerting product that is a day late has failed. That implies on-call coverage a solo founder struggles to provide.</li>
+  <li><strong>Legal exposure.</strong> Active scanning needs proof of ownership or authorisation, and a missed vulnerability invites blame. Terms of service and a verification step are required from day one.</li>
+  <li><strong>Churn.</strong> A clean report for three months reads as "I don't need this".</li>
+</ol>
+
+<h2>Pricing model</h2>
+<p>Observed anchors: $5 to $49/month at the indie end, $239 to $350/month where funded vendors start. Almost nothing credible sits between $50 and $240.</p>
+<p>Recommended structure if you proceed:</p>
+<ul>
+  <li><strong>Free one-off scan</strong> as lead generation only. Never charge for the scan itself; it is commoditised.</li>
+  <li><strong>Charge for continuous monitoring plus a client-facing report or security page.</strong> That is the part buyers show to someone else, which is why they keep paying.</li>
+  <li><strong>Per managed site, sold to agencies:</strong> roughly $99 to $299/month for 10 to 50 sites, white-labelled.</li>
+  <li><strong>Direct self-serve</strong> at $19 to $49/month per site as a secondary tier.</li>
+</ul>
+<div class="math">
+  <div><div class="n">~345 sites</div><div class="d">needed for $10,000 MRR at $29/month, sold one at a time</div></div>
+  <div><div class="n">~50 agencies</div><div class="d">needed for $10,000 MRR at $199/month</div></div>
+</div>
+<p>The second is the only one a small team can reach.</p>
+
+<h2>Where a wedge exists</h2>
+<p>Pick one of these rather than the general product.</p>
+<div class="wedges">
+  <div class="wedge pick">
+    <h3>1. "Am I affected?" alerts for one stack, sold to agencies and dev shops <span class="tag">Recommended</span></h3>
+    <p>When the next axios or React2Shell lands, tell the agency within the hour which of its client sites run the affected version and give the exact fix. Agencies outside WordPress (Next.js, Laravel, headless commerce) have no Patchstack equivalent, manage many sites, and can resell the report.</p>
+  </div>
+  <div class="wedge">
+    <h3>2. Incident response sized for 10 to 60 person companies</h3>
+    <p>The "incidents" half of the idea is less crowded than the "scanner" half. BigIdeasDB ranks it first of ten security ideas because funded vendors are 81% enterprise-focused. It is more service than software, which is also why it is defensible.</p>
+  </div>
+  <div class="wedge">
+    <h3>3. Compliance-driven reporting</h3>
+    <p>The EU Cyber Resilience Act has required 24-hour reporting of actively exploited vulnerabilities since 11 September 2026, with fines up to €15M or 2.5% of turnover. Mandated budgets pay better than fear. Caveat: the Act covers manufacturers of products with digital elements, so confirm a target customer is in scope before building for it.</p>
+  </div>
+</div>
+
+<h2>What would change the verdict</h2>
+<div class="table-wrap">
+<table>
+  <tbody>
+    <tr><td><span class="pill good">Clear go</span></td><td>Five agencies agree to pay $150+/month before you write the product.</td></tr>
+    <tr><td><span class="pill bad">Clear no</span></td><td>Agencies say their host or existing tooling already covers it, or will not pay more than $20/site.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>Aikido pricing: <a href="https://www.aikido.dev/pricing">aikido.dev/pricing</a>, <a href="https://codeant.ai/blogs/aikido-security-pricing">codeant.ai</a></li>
+  <li>Snyk, Intruder, Detectify pricing: <a href="https://underdefense.com/blog/vulnerability-scanning-tools/">underdefense.com</a>, <a href="https://konvu.com/compare/aikido-vs-snyk">konvu.com</a></li>
+  <li>WordPress plugins: <a href="https://wpmayor.com/top-essential-wordpress-security-plugins/">wpmayor.com</a>, <a href="https://www.themealley.com/wordpress-vulnerability-monitoring-for-agencies/">themealley.com</a></li>
+  <li>Indie scanners: <a href="https://justinmckelvey.com/blog/best-security-scanners-for-vibe-coded-apps">justinmckelvey.com</a>, <a href="https://dev.to/solobillions/i-tested-every-vibe-coding-security-scanner-2026-heres-what-actually-works-p9k">dev.to</a></li>
+  <li>$0 after 19 days: <a href="https://www.indiehackers.com/post/19-days-0-revenue-launching-a-micro-saas-that-an-ai-agent-runs-day-to-day-e99092c11e">indiehackers.com</a></li>
+  <li>TrustMRR figures and idea ranking: <a href="https://bigideasdb.com/cybersecurity-startup-ideas">bigideasdb.com</a></li>
+  <li>Threat data: <a href="https://www.cyfirma.com/research/threat-horizon-after-black-october-where-supply-chain-risk-and-ai-enabled-attacks-are-heading/">cyfirma.com</a>, <a href="https://www.trellix.com/advanced-research-center/threat-reports/november-2026/">trellix.com</a></li>
+  <li>Pentest funding: <a href="https://newmarketpitch.com/blogs/news/exposure-management-top-startups-fundraising">newmarketpitch.com</a></li>
+  <li>Cyber Resilience Act: <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting">digital-strategy.ec.europa.eu</a></li>
+</ul>
+
+</main>
+</body>
+</html>
