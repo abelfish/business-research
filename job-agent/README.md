@@ -1,31 +1,49 @@
 # job-agent
 
-Job discovery for a remote software job search.
+Finds remote software jobs, builds a resume tailored to each from a fixed fact
+base, and fills the application form on the employer's own site. Built to be
+driven by Claude Code on your own computer (see `CLAUDE.md` for the operating
+rules).
 
-`discover.mjs` pulls live postings from public remote-job APIs and from company
-boards on Greenhouse, Lever and Ashby, filters them against your search
-criteria, and writes a ranked shortlist. It needs Node 18+ and has no
-dependencies. It does not log in anywhere and does not touch LinkedIn or Indeed.
+## Set up
+
+```bash
+npm install
+npx playwright install chromium
+cp config/search.example.json config/search.json
+mkdir -p profile
+cp config/profile.example.json profile/profile.json
+cp config/answers.example.json profile/answers.json
+```
+
+Then replace every value in `profile/profile.json` and `profile/answers.json`
+with your own, and edit `config/search.json` (salary floor, titles, stack,
+locations).
 
 ## Use
 
 ```bash
-cp config/search.example.json config/search.json
+node discover.mjs --days 14 --top 40     # data/shortlist.md, data/jobs.json
+node resume.mjs                          # resumes/base.pdf
+node apply.mjs <greenhouse-posting-url>  # dry run: fills the form, saves plan.json + form.png
 ```
 
-Edit `config/search.json` (salary floor, titles, stack keywords, allowed
-locations), then:
+`apply.mjs` never presses Submit unless you add `--submit`, and refuses to
+when a required question has no answer on file. Add `--example` to any script
+to try it with the placeholder profile.
 
-```bash
-node discover.mjs --days 14 --top 40
-```
+## What is automated
 
-Output goes to `data/shortlist.md` (ranked table) and `data/jobs.json` (all
-matches). `data/sources.json` lists which sources answered.
-
-`config/companies.json` holds the company board slugs to scan; add more there.
+| Step | Status |
+|---|---|
+| Discovery: Remotive, RemoteOK, Himalayas, Jobicy, Greenhouse, Lever, Ashby boards | Works |
+| Resume PDF from the fact base, with a guard against invented content | Works |
+| Filling Greenhouse application forms (dry run) | Works |
+| Submitting Greenhouse forms | Written, not yet run against a live form |
+| Lever and Ashby forms | Not yet |
+| LinkedIn, Indeed | Never automated; use them to find roles, apply on the employer's site |
 
 ## Personal data
 
-`config/search.json`, `data/`, `profile/`, `resumes/` and `.env` are gitignored.
-Keep your resume, profile and application answers out of version control.
+`profile/`, `data/`, `resumes/` and `config/search.json` are gitignored. Keep
+them that way: they hold your contact details, answers and applications.

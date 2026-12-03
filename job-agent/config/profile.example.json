@@ -1,0 +1,89 @@
+{
+  "_about": "Placeholder fact base. Copy to profile/profile.json and replace every value with your own. Nothing may go on a resume or a form that is not in this file.",
+  "identity": {
+    "firstName": "Jordan",
+    "lastName": "Example",
+    "preferredName": "Jordan",
+    "headline": "Senior Software Engineer",
+    "email": "jordan@example.com",
+    "phone": "(415) 555 0100",
+    "phoneDigits": "4155550100",
+    "city": "San Francisco",
+    "state": "California",
+    "stateCode": "CA",
+    "country": "United States",
+    "location": "San Francisco, CA",
+    "linkedin": "https://www.linkedin.com/in/example",
+    "github": "https://github.com/example",
+    "portfolio": "https://example.com"
+  },
+  "summary": "Senior Software Engineer with 6 years building backend services in Java and Kotlin.",
+  "yearsExperience": "6",
+  "skills": {
+    "Languages": [
+      "Java",
+      "Kotlin",
+      "SQL"
+    ],
+    "Frameworks": [
+      "Spring Boot"
+    ],
+    "Cloud": [
+      "AWS",
+      "Docker"
+    ],
+    "Databases": [
+      "PostgreSQL"
+    ]
+  },
+  "experience": [
+    {
+      "id": "example",
+      "company": "Example Corp",
+      "title": "Senior Software Engineer",
+      "start": "2021-01",
+      "end": "present",
+      "dates": "Jan 2021 - Present",
+      "location": "San Francisco, CA",
+      "stack": [
+        "Java",
+        "Kotlin",
+        "Spring Boot",
+        "PostgreSQL",
+        "AWS"
+      ],
+      "bullets": [
+        {
+          "id": "example-api",
+          "tags": [
+            "backend"
+          ],
+          "text": "Built and ran REST APIs in Kotlin and Spring Boot serving 2 million requests a day."
+        },
+        {
+          "id": "example-mentor",
+          "tags": [
+            "leadership"
+          ],
+          "text": "Mentored 4 engineers."
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor's in Computer Science",
+      "school": "Example State University",
+      "location": "San Jose, CA",
+      "dates": "2014 - 2018"
+    }
+  ],
+  "preferences": {
+    "workMode": "remote",
+    "roles": [
+      "Backend engineer"
+    ],
+    "minBaseSalaryUSD": 100000
+  },
+  "unknown": []
+}

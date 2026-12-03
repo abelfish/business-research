@@ -1,0 +1,13 @@
+{
+  "name": "job-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "discover": "node discover.mjs --days 14 --top 40",
+    "resume": "node resume.mjs",
+    "apply": "node apply.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

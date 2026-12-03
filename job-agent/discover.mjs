@@ -239,10 +239,9 @@ function evaluate(j) {
   if (region === 'check') score -= 2;
 
   return {
-    ...j, desc: undefined, score: Math.round(score * 10) / 10, region,
+    ...j, score: Math.round(score * 10) / 10, region,
     ageDays: age === null ? null : Math.round(age * 10) / 10,
     stack: hits.map((h) => h.name),
-    snippet: j.desc.slice(0, 400),
   };
 }
 

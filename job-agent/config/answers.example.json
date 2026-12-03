@@ -1,0 +1,319 @@
+{
+  "_about": "Answer bank for application forms. Rules are tried top to bottom against the question label (case-insensitive regex). answer: null means the owner has not answered yet, and a required question with a null answer blocks submission. For dropdowns, 'answer' is a list of option patterns tried in order. For search-as-you-type dropdowns, 'search' is the text typed to load the options.",
+  "submit": {
+    "mode": "review",
+    "_modes": "review = fill, screenshot, stop before Submit. auto = submit when every required field is resolved."
+  },
+  "rules": [
+    {
+      "id": "sponsor_future",
+      "match": "sponsorship.*(future|at any point|later)|(future|at any point).*sponsor",
+      "answer": null,
+      "need": "Will you need visa sponsorship in the future? (Yes/No)"
+    },
+    {
+      "id": "sponsor_now",
+      "match": "sponsor",
+      "answer": null,
+      "need": "Do you need visa sponsorship now? (Yes/No)"
+    },
+    {
+      "id": "work_auth",
+      "match": "(legally )?(authorized|authorised|eligible|right) to work|work authori[sz]ation",
+      "answer": null,
+      "need": "Are you legally authorized to work in the US? (Yes/No)"
+    },
+    {
+      "id": "citizen",
+      "match": "citizen|green card|permanent resident|visa status|immigration status",
+      "answer": null,
+      "need": "Citizenship / visa status, only if you want it answered"
+    },
+    {
+      "id": "clearance",
+      "match": "security clearance",
+      "answer": null,
+      "need": "Do you hold a US security clearance?"
+    },
+    {
+      "id": "prev_employed",
+      "match": "previously (been )?(employed|worked)|worked (for|at) .* before|former employee|have you ever (worked|been employed)",
+      "answer": [
+        "have not",
+        "^no\\b",
+        "never"
+      ],
+      "source": "No such employer in the fact base"
+    },
+    {
+      "id": "relatives",
+      "match": "relative|family member|related to (anyone|an employee)",
+      "answer": null,
+      "need": "Any relatives at target companies? (normally No)"
+    },
+    {
+      "id": "noncompete",
+      "match": "non-?compete|non-?solicit|restrictive covenant",
+      "answer": null,
+      "need": "Are you bound by a non-compete or similar agreement?"
+    },
+    {
+      "id": "age",
+      "match": "at least 18|over (the age of )?18|18 years",
+      "answer": [
+        "^yes"
+      ],
+      "source": "Adult work history"
+    },
+    {
+      "id": "edu_start",
+      "match": "start date year",
+      "answer": "2014",
+      "source": "education"
+    },
+    {
+      "id": "edu_end",
+      "match": "end date year|graduation year",
+      "answer": "2018",
+      "source": "education"
+    },
+    {
+      "id": "salary",
+      "match": "salary|compensation|pay (expectation|range|requirement)|desired (pay|rate)",
+      "answer": null,
+      "need": "What figure should be stated when a form demands one?"
+    },
+    {
+      "id": "start",
+      "match": "start date|when can you start|available to start|notice period|availability",
+      "answer": null,
+      "need": "Earliest start date or notice period"
+    },
+    {
+      "id": "relocate",
+      "match": "relocat",
+      "answer": null,
+      "need": "Open to relocation?"
+    },
+    {
+      "id": "onsite",
+      "match": "hybrid|on-?site|in[- ]office|commut",
+      "answer": null,
+      "need": "Answer for roles that ask about office attendance"
+    },
+    {
+      "id": "timezone",
+      "match": "time ?zone",
+      "answer": "Pacific Time (US)",
+      "source": "example"
+    },
+    {
+      "id": "state",
+      "match": "state.*(reside|live|located|province)|(reside|live|located).*state|^state$|state or province",
+      "answer": [
+        "^california$",
+        "^ca$"
+      ],
+      "text": "California",
+      "source": "example"
+    },
+    {
+      "id": "country",
+      "match": "country",
+      "answer": [
+        "^united states",
+        "^usa?$",
+        "^us$"
+      ],
+      "text": "United States",
+      "source": "identity.country"
+    },
+    {
+      "id": "city",
+      "match": "^city$|current (city|location)|where are you (located|based)|^location",
+      "answer": [
+        "^san francisco, (california|ca)"
+      ],
+      "source": "example",
+      "text": "San Francisco, CA",
+      "search": "San Francisco"
+    },
+    {
+      "id": "school",
+      "match": "^school|university|college",
+      "answer": [
+        "example state"
+      ],
+      "text": "Example State University",
+      "source": "example"
+    },
+    {
+      "id": "degree",
+      "match": "^degree|highest (level of )?education",
+      "answer": [
+        "bachelor"
+      ],
+      "text": "Bachelor's",
+      "source": "example"
+    },
+    {
+      "id": "discipline",
+      "match": "discipline|field of study|major",
+      "answer": [
+        "computer science"
+      ],
+      "text": "Computer Science",
+      "source": "education"
+    },
+    {
+      "id": "linkedin",
+      "match": "linkedin",
+      "answer": "@identity.linkedin"
+    },
+    {
+      "id": "github",
+      "match": "github",
+      "answer": "@identity.github"
+    },
+    {
+      "id": "portfolio",
+      "match": "portfolio|personal (web)?site|website",
+      "answer": "@identity.portfolio"
+    },
+    {
+      "id": "twitter",
+      "match": "twitter|\\bx\\.com\\b",
+      "answer": "",
+      "source": "No account in the fact base, left blank"
+    },
+    {
+      "id": "preferred_name",
+      "match": "preferred (first )?name|what should we call you|nickname",
+      "answer": "@identity.preferredName"
+    },
+    {
+      "id": "pronunciation",
+      "match": "pronunciation",
+      "answer": "",
+      "source": "Optional, left blank"
+    },
+    {
+      "id": "company",
+      "match": "current (company|employer)|most recent (company|employer)",
+      "answer": "Example Corp",
+      "source": "example"
+    },
+    {
+      "id": "title",
+      "match": "current (title|role|position)|most recent (title|role)",
+      "answer": "Senior Software Engineer",
+      "source": "example"
+    },
+    {
+      "id": "years",
+      "match": "years of (professional |relevant |total )?(software |engineering |work )?experience",
+      "answer": null,
+      "need": "Exact total years to state on forms (resume says 8+)"
+    },
+    {
+      "id": "heard",
+      "match": "how did you (first )?(hear|learn|find)|source of (application|referral)|where did you (hear|find)",
+      "answer": [
+        "career ?s? ?(site|page)",
+        "company (web)?site",
+        "job board",
+        "^other"
+      ],
+      "text": "Company careers page",
+      "source": "Found through job search; applied on the careers page"
+    },
+    {
+      "id": "referral",
+      "match": "referr",
+      "answer": "",
+      "source": "No referral, left blank"
+    },
+    {
+      "id": "pronouns",
+      "match": "pronoun",
+      "answer": [
+        "prefer not",
+        "decline",
+        "not (wish|want) to"
+      ],
+      "source": "Default: decline"
+    },
+    {
+      "id": "gender",
+      "match": "gender|sex\\b",
+      "answer": [
+        "decline",
+        "prefer not",
+        "(don.t|do not) wish",
+        "not (wish|want) to"
+      ],
+      "source": "Default: decline"
+    },
+    {
+      "id": "race",
+      "match": "\\brace\\b|ethnic|hispanic|latino",
+      "answer": [
+        "decline",
+        "prefer not",
+        "(don.t|do not) wish",
+        "not (wish|want) to"
+      ],
+      "source": "Default: decline"
+    },
+    {
+      "id": "veteran",
+      "match": "veteran|military",
+      "answer": [
+        "(don.t|do not) wish",
+        "decline",
+        "prefer not",
+        "not (wish|want) to"
+      ],
+      "source": "Default: decline"
+    },
+    {
+      "id": "disability",
+      "match": "disabilit",
+      "answer": [
+        "(don.t|do not) (wish|want)",
+        "decline",
+        "prefer not"
+      ],
+      "source": "Default: decline"
+    },
+    {
+      "id": "lgbtq",
+      "match": "lgbt|sexual orientation|transgender",
+      "answer": [
+        "decline",
+        "prefer not",
+        "(don.t|do not) wish"
+      ],
+      "source": "Default: decline"
+    },
+    {
+      "id": "sms",
+      "match": "text message|sms|whatsapp",
+      "answer": [
+        "^no"
+      ],
+      "source": "Default: no marketing texts"
+    },
+    {
+      "id": "privacy",
+      "match": "privacy (policy|notice)|consent to (the )?(processing|collection)|acknowledge|i agree|certify",
+      "answer": [
+        "^yes",
+        "agree",
+        "acknowledge",
+        "consent"
+      ],
+      "source": "Needed to apply at all"
+    }
+  ]
+}
