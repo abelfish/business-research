@@ -1,0 +1,8 @@
+# Personal data stays on this machine only
+data/
+profile/
+resumes/
+config/search.json
+config/profile.yml
+.env
+node_modules/

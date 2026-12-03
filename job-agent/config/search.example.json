@@ -1,0 +1,182 @@
+{
+  "minSalary": 100000,
+  "searchTerms": [
+    "java",
+    "kotlin",
+    "backend",
+    "spring"
+  ],
+  "titleInclude": [
+    "\\bjava\\b(?!script)",
+    "kotlin",
+    "\\bjvm\\b",
+    "spring",
+    "back[- ]?end",
+    "software engineer",
+    "software developer",
+    "full[- ]?stack",
+    "platform engineer",
+    "application developer",
+    "\\bSDE\\b"
+  ],
+  "titleExclude": [
+    "manager",
+    "director",
+    "\\bhead\\b",
+    "\\bvp\\b",
+    "intern\\b",
+    "internship",
+    "principal",
+    "front[- ]?end",
+    "\\bios\\b",
+    "android",
+    "mobile",
+    "data scien",
+    "machine learning",
+    "\\bml\\b",
+    "\\bqa\\b",
+    "sdet",
+    "test",
+    "security",
+    "devops",
+    "\\bsre\\b",
+    "reliability",
+    "embedded",
+    "firmware",
+    "c\\+\\+",
+    "\\.net",
+    "\\bphp\\b",
+    "ruby",
+    "golang",
+    "\\bgo\\b",
+    "rust",
+    "python",
+    "salesforce",
+    "\\bsap\\b",
+    "sales",
+    "solutions",
+    "support",
+    "designer",
+    "recruit",
+    "research",
+    "graphics",
+    "game",
+    "network",
+    "hardware",
+    "new grad",
+    "university",
+    "apprentice"
+  ],
+  "stackInTitle": [
+    "\\bjava\\b(?!script)",
+    "kotlin",
+    "\\bjvm\\b",
+    "spring"
+  ],
+  "stackKeywords": [
+    {
+      "name": "Java",
+      "pattern": "\\bjava\\b(?!script)",
+      "weight": 3,
+      "core": true
+    },
+    {
+      "name": "Kotlin",
+      "pattern": "\\bkotlin\\b",
+      "weight": 3,
+      "core": true
+    },
+    {
+      "name": "Spring",
+      "pattern": "\\bspring( ?boot)?\\b",
+      "weight": 2,
+      "core": true
+    },
+    {
+      "name": "Microservices",
+      "pattern": "micro-?services",
+      "weight": 1
+    },
+    {
+      "name": "AWS",
+      "pattern": "\\baws\\b",
+      "weight": 1
+    },
+    {
+      "name": "REST",
+      "pattern": "\\brest(ful)?\\b",
+      "weight": 0.5
+    },
+    {
+      "name": "Docker/K8s",
+      "pattern": "docker|kubernetes",
+      "weight": 0.5
+    },
+    {
+      "name": "MongoDB",
+      "pattern": "mongo",
+      "weight": 0.5
+    },
+    {
+      "name": "Elasticsearch",
+      "pattern": "elastic ?search",
+      "weight": 0.5
+    },
+    {
+      "name": "React",
+      "pattern": "\\breact\\b",
+      "weight": 0.5
+    },
+    {
+      "name": "Terraform",
+      "pattern": "terraform",
+      "weight": 0.5
+    }
+  ],
+  "locationAllow": [
+    "\\bU\\.?S\\.?A?\\b",
+    "united states",
+    "north america",
+    "americas",
+    "worldwide",
+    "anywhere",
+    "global"
+  ],
+  "locationBlock": [
+    "\\buk\\b",
+    "united kingdom",
+    "europe",
+    "emea",
+    "\\beu\\b",
+    "germany",
+    "france",
+    "spain",
+    "portugal",
+    "poland",
+    "netherlands",
+    "ireland",
+    "india",
+    "apac",
+    "asia",
+    "latam",
+    "latin america",
+    "brazil",
+    "mexico",
+    "argentina",
+    "colombia",
+    "canada",
+    "australia",
+    "japan",
+    "singapore",
+    "philippines",
+    "israel",
+    "turkey",
+    "ukraine",
+    "romania",
+    "africa",
+    "nigeria",
+    "kenya",
+    "egypt",
+    "pakistan"
+  ]
+}
